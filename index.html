@@ -1,16 +1,326 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thiệp Mời</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiệp Mời - Pandanus</title>
+<style>
+  :root{
+    --gray-box: rgba(40,44,48,0.72);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    height:100%;
+    width:100%;
+    overflow:hidden;
+    font-family:'Segoe UI', system-ui, sans-serif;
+  }
+  body{ position:relative; background:#02131f; }
+
+  /* ===== COVER SCREEN ===== */
+  #cover{
+    position:fixed; inset:0;
+    background:
+      linear-gradient(180deg, rgba(0,20,40,0.15), rgba(0,10,20,0.55)),
+      url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; z-index:20;
+    transition:opacity 1s ease, visibility 1s ease;
+  }
+  #cover.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+
+  .floaty{
+    position:absolute;
+    font-size:2rem;
+    animation:floatUpDown 4s ease-in-out infinite;
+    opacity:0.85;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+  }
+  @keyframes floatUpDown{
+    0%,100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-18px) rotate(8deg); }
+  }
+
+  #cover h1{
+    color:#fff;
+    font-size:clamp(1.6rem, 5vw, 2.6rem);
+    text-shadow:0 3px 12px rgba(0,0,0,0.6);
+    margin-bottom:0.6rem;
+    animation:fadeDown 1s ease;
+  }
+  #cover p.sub{
+    color:#eafff0;
+    font-size:clamp(0.95rem,2.4vw,1.2rem);
+    margin-bottom:2.2rem;
+    text-shadow:0 2px 8px rgba(0,0,0,0.6);
+  }
+  @keyframes fadeDown{
+    from{ opacity:0; transform:translateY(-20px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  #openBtn{
+    font-size:clamp(1rem,2.6vw,1.3rem);
+    font-weight:700;
+    padding:1rem 2rem;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#ffd166,#ff8c42);
+    color:#3a1c00;
+    cursor:pointer;
+    box-shadow:0 8px 24px rgba(255,140,0,0.5);
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  #openBtn:hover{ filter:brightness(1.08); }
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.07); }
+  }
+
+  /* ===== SLIDESHOW SCREEN ===== */
+  #show{
+    position:fixed; inset:0; z-index:10;
+  }
+  .slide{
+    position:absolute; inset:0;
+    background-size:cover; background-position:center;
+    opacity:0;
+    animation:slideCycle 16s infinite;
+  }
+  .slide:nth-child(1){ background-image:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1400&q=80'); animation-delay:0s; }
+  .slide:nth-child(2){ background-image:url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=80'); animation-delay:4s; }
+  .slide:nth-child(3){ background-image:url('https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1400&q=80'); animation-delay:8s; }
+  .slide:nth-child(4){ background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80'); animation-delay:12s; }
+  @keyframes slideCycle{
+    0%{ opacity:0; }
+    5%{ opacity:1; }
+    25%{ opacity:1; }
+    30%{ opacity:0; }
+    100%{ opacity:0; }
+  }
+  #show::after{
+    content:"";
+    position:absolute; inset:0;
+    background:rgba(0,10,20,0.25);
+  }
+
+  .content-box{
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    background:var(--gray-box);
+    backdrop-filter:blur(6px);
+    color:#fff;
+    padding:2rem 1.8rem;
+    border-radius:20px;
+    width:min(90vw, 420px);
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+    z-index:15;
+    animation:popIn 0.8s ease;
+  }
+  @keyframes popIn{
+    from{ opacity:0; transform:translate(-50%,-40%) scale(0.85); }
+    to{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+  }
+
+  .content-box h2{
+    font-size:1.4rem;
+    margin-bottom:0.9rem;
+    color:#ffe08a;
+  }
+  .content-box p{
+    font-size:1rem;
+    margin-bottom:0.5rem;
+    line-height:1.5;
+  }
+  .content-box a.maplink{
+    display:inline-block;
+    margin-top:0.6rem;
+    color:#8ecbff;
+    text-decoration:none;
+    font-weight:600;
+    border-bottom:1px dashed #8ecbff;
+  }
+  .content-box a.maplink:hover{ color:#c6e6ff; }
+
+  .buttons{
+    margin-top:1.6rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:1rem;
+    flex-wrap:wrap;
+  }
+  .buttons button{
+    border:none;
+    border-radius:50px;
+    padding:0.75rem 1.4rem;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  #btnYes{
+    background:linear-gradient(135deg,#4ade80,#16a34a);
+    color:#06280f;
+    box-shadow:0 6px 18px rgba(22,163,74,0.5);
+  }
+  #btnNo{
+    background:linear-gradient(135deg,#f87171,#dc2626);
+    color:#3a0505;
+    box-shadow:0 6px 18px rgba(220,38,38,0.4);
+  }
+  #btnYes:hover, #btnNo:hover{ filter:brightness(1.08); }
+
+  #thankyou{
+    margin-top:1rem;
+    font-size:1.15rem;
+    font-weight:700;
+    color:#ffe08a;
+    animation:popIn 0.6s ease;
+  }
+
+  canvas#confetti{
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:30;
+  }
+
+  @media (max-height:520px){
+    .content-box{ padding:1.2rem 1rem; }
+    .content-box h2{ font-size:1.15rem; }
+  }
+</style>
 </head>
 <body>
-  <main class="invitation">
-    <h1>Thiệp Mời</h1>
-    <p>Nội dung thiệp mời sẽ ở đây.</p>
-  </main>
-  <script src="assets/js/main.js"></script>
+
+  <!-- COVER -->
+  <div id="cover">
+    <span class="floaty" style="left:8%; top:20%;">🌺</span>
+    <span class="floaty" style="right:10%; top:28%; animation-delay:1s;">🐚</span>
+    <span class="floaty" style="left:15%; bottom:18%; animation-delay:2s;">🌴</span>
+    <span class="floaty" style="right:14%; bottom:22%; animation-delay:0.5s;">☀️</span>
+    <h1>💌 Thiệp Mời Đặc Biệt 💌</h1>
+    <p class="sub">Có một chuyến đi đang chờ em iu...</p>
+    <button id="openBtn">🎉 Nhấn vào đây để mở thiệp 🎉</button>
+  </div>
+
+  <!-- SLIDESHOW + CONTENT -->
+  <div id="show">
+    <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+
+    <div class="content-box">
+      <h2>🏝️ Khu nghỉ dưỡng Pandanus</h2>
+      <p>📅 Ngày đi: sáng <b>20/8</b> → sáng <b>22/8</b></p>
+      <p>🚗 Thời gian di chuyển: khoảng <b>3 tiếng</b></p>
+      <a class="maplink" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/dir/D'Lusso+Qu%E1%BA%ADn+2,+09+Nguy%E1%BB%85n+Th%E1%BB%8B+%C4%90%E1%BB%8Bnh,+TP.+Th%E1%BB%A7+%C4%90%E1%BB%A9c,+H%E1%BB%93+Ch%C3%AD+Minh+700000,+Vi%E1%BB%87t+Nam/Pandanus+Resort,+S%E1%BB%91+3+%C4%90%C6%B0%E1%BB%9Dng+Nguy%E1%BB%85n+H%E1%BB%AFu+Th%E1%BB%8D,+M%C5%A9i+N%C3%A9,+L%C3%A2m+%C4%90%E1%BB%93ng+77118,+Vi%E1%BB%87t+Nam/@10.9293074,106.8657436,9z/data=!3m1!4b1!4m14!4m13!1m5!1m1!1s0x317527c86d97c61b:0x54f46c8d51c41406!2m2!1d106.7547835!2d10.7897769!1m5!1m1!1s0x31768e3acb481687:0x15ad7cfcdecf83ed!2m2!1d108.297035!2d10.9450034!3e0?entry=ttu&g_ep=EgoyMDI2MDgxMS4wIKXMDSoASAFQAw%3D%3D">
+        📍 Xem đường đi trên Google Maps
+      </a>
+
+      <div class="buttons" id="btnRow">
+        <button id="btnNo">Không đồng ý 😢</button>
+        <button id="btnYes">Đồng ý đi 💚</button>
+      </div>
+
+      <div id="thankyou" hidden>Cảm ơn em iu đã đăng ký ❤️🎉</div>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+<script>
+  const cover = document.getElementById('cover');
+  const openBtn = document.getElementById('openBtn');
+  const btnYes = document.getElementById('btnYes');
+  const btnNo = document.getElementById('btnNo');
+  const btnRow = document.getElementById('btnRow');
+  const thankyou = document.getElementById('thankyou');
+
+  openBtn.addEventListener('click', () => {
+    cover.classList.add('hidden');
+  });
+
+  let noClicks = 0;
+  const noMessages = [
+    "Không đồng ý 😢",
+    "Chắc chưa nè? 🥺",
+    "Suy nghĩ lại đi mà! 🙏",
+    "Đi mà đi mà đi mà 🐢",
+    "Nút xanh to kìa, nhấn đi! 👉"
+  ];
+
+  btnNo.addEventListener('click', () => {
+    noClicks++;
+    const scale = Math.min(1 + noClicks * 0.25, 3.2);
+    btnYes.style.transform = `scale(${scale})`;
+    btnNo.style.transform = `scale(${Math.max(1 - noClicks * 0.08, 0.6)})`;
+    btnNo.textContent = noMessages[Math.min(noClicks, noMessages.length - 1)];
+  });
+
+  btnYes.addEventListener('click', () => {
+    btnRow.style.display = 'none';
+    thankyou.hidden = false;
+    launchConfetti();
+  });
+
+  // ---- confetti ----
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const colors = ['#ffd166','#ff8c42','#4ade80','#8ecbff','#f87171','#ffe08a'];
+  let particles = [];
+  let confettiRunning = false;
+
+  function launchConfetti(){
+    for (let i = 0; i < 160; i++){
+      particles.push({
+        x: canvas.width / 2 + (Math.random()-0.5) * 200,
+        y: canvas.height / 2,
+        vx: (Math.random()-0.5) * 12,
+        vy: (Math.random()-1.6) * 12,
+        size: 5 + Math.random() * 6,
+        color: colors[Math.floor(Math.random()*colors.length)],
+        rot: Math.random()*360,
+        vr: (Math.random()-0.5) * 12,
+        life: 0
+      });
+    }
+    if (!confettiRunning){
+      confettiRunning = true;
+      requestAnimationFrame(tick);
+    }
+  }
+
+  function tick(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      p.vy += 0.25;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.life++;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
+      ctx.restore();
+    });
+    particles = particles.filter(p => p.y < canvas.height + 40 && p.life < 400);
+    if (particles.length > 0){
+      requestAnimationFrame(tick);
+    } else {
+      confettiRunning = false;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+  }
+</script>
 </body>
 </html>
