@@ -1,0 +1,7 @@
+services:
+  thiepmoi:
+    build: .
+    container_name: thiepmoi
+    restart: unless-stopped
+    ports:
+      - "8088:80"
