@@ -171,6 +171,11 @@
     box-shadow:0 6px 18px rgba(220,38,38,0.4);
   }
   #btnYes:hover, #btnNo:hover{ filter:brightness(1.08); }
+  #btnNo.roaming{
+    position:fixed;
+    z-index:50;
+    transition:left 0.3s ease, top 0.3s ease, transform 0.25s ease;
+  }
 
   #thankyou{
     margin-top:1rem;
@@ -259,7 +264,26 @@
     btnYes.style.transform = `scale(${scale})`;
     btnNo.style.transform = `scale(${Math.max(1 - noClicks * 0.08, 0.6)})`;
     btnNo.textContent = noMessages[Math.min(noClicks, noMessages.length - 1)];
+    moveBtnNoAway();
   });
+
+  function moveBtnNoAway(){
+    if (!btnNo.classList.contains('roaming')){
+      const rect = btnNo.getBoundingClientRect();
+      btnNo.style.left = rect.left + 'px';
+      btnNo.style.top = rect.top + 'px';
+      btnNo.classList.add('roaming');
+      void btnNo.offsetWidth;
+    }
+    const w = btnNo.offsetWidth;
+    const h = btnNo.offsetHeight;
+    const maxX = window.innerWidth - w - 10;
+    const maxY = window.innerHeight - h - 10;
+    const newX = Math.max(10, Math.random() * maxX);
+    const newY = Math.max(10, Math.random() * maxY);
+    btnNo.style.left = newX + 'px';
+    btnNo.style.top = newY + 'px';
+  }
 
   btnYes.addEventListener('click', () => {
     btnRow.style.display = 'none';
