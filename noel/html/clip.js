@@ -171,7 +171,7 @@ const VEC = {
 };
 // ---------- hình trong thư mục img (nếu có thì thay cho nét vẽ) ----------
 const IMG = {};
-for (const n of ['anh_ta', 'anh_vay', 'anh_ngai', 'em_wow', 'em_vui', 'em_cuoi', 'em_mo', 'noel', 'noel_so', 'tuanloc', 'qua', 'caythong', 'nha', 'thiep', 'banh']) {
+for (const n of ['anh_ta', 'anh_vay', 'anh_ngai', 'em_wow', 'em_vui', 'em_cuoi', 'em_mo', 'noel', 'noel_so', 'tuanloc', 'qua', 'caythong', 'nha', 'thiep', 'banh', 'so2026']) {
   IMG[n] = new Image();
 }
 // img/list.json: danh sách tên hình đang có, ví dụ ["anh_ta", "qua"]
@@ -334,6 +334,12 @@ function s1(t) { // xe bay ngang mặt trăng
   hills(740, 26, '#3d4c8c', .008, 100); hills(810, 22, '#6f80bd', .011, 40);
   for (let i = 0; i < 26; i++) { const x = (i - 13) * 84 + rnd(i) * 30; pine(x, 850 + rnd(i + 3) * 26, .45 + rnd(i + 8) * .25, t); }
   hills(878, 16, '#e6eeff', .009, 0);
+  if (IMG.so2026.naturalWidth) { // số 2026 lún 1/3 trong đống tuyết
+    sp('so2026', 0, 850, 136, { r: -.035 });
+    shape('M-270 900C-220 840 -185 818 -135 812C-100 788 -55 815 -20 808C20 790 60 818 100 804C140 796 165 815 190 818C225 825 245 860 280 900Z', '#e6eeff');
+    for (let i = 0; i < 7; i++) { c.globalAlpha = Math.max(0, sin(t * 3 + i * 1.9)); oval((i - 3) * 55 + rnd(i) * 20, 712 + rnd(i + 4) * 60, 4, 4, '#fff6c9'); }
+    c.globalAlpha = 1;
+  }
   const k = seg(t, .3, 6.9), x = lerp(-W / 2 - 230, W / 2 + 130, k), y = 470 - sin(k * Math.PI) * 180 + sin(t * 3) * 6;
   for (let i = 0; i < 26; i++) {
     const q = k - i * .008; if (q < 0) break;
