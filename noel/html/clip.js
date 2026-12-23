@@ -536,7 +536,7 @@ const CAP = [
   [26, 28.4, 'Giao hàng hơi mạnh tay xíu.'],
   [31.9, 34.7, 'Năm nay ông già Noel hết quà xịn rồi…'],
   [35.1, 37.4, 'Nên em nhận đỡ anh nha!'],
-  [38, 43.7, 'Kèm thiệp với bánh người tuyết cho Thy Thy nè!']
+  [38, 43.7, 'Kèm thiệp với bánh người tuyết cho em nè!']
 ];
 let capNow = null;
 function caption(t) {
@@ -549,23 +549,29 @@ function caption(t) {
 // ---------- điều khiển ----------
 let clock = null, ended = false;
 const frozen = new URLSearchParams(location.search).get('t'); // ?t=12 để xem đúng một khung
-function finish() { ended = true; $('letter').hidden = false; $('letter').scrollTop = 0; }
+function finish() { ended = true; $('skip').hidden = true; $('letter').hidden = false; $('letter').scrollTop = 0; }
 function play(lead = 0) {
   ended = false; $('letter').hidden = true; $('cover').classList.add('off'); $('cover').inert = true; $('mute').hidden = false;
-  const s0 = performance.now(), wall = () => (performance.now() - s0) / 1000;
+  resetLetter(); $('skip').hidden = false;
   let song = null; try { song = Music.start(M, lead); } catch (e) { console.warn('Không phát được nhạc', e); }
-  let useWall = !song;
+  let useWall = !song, pos = -lead, last = performance.now(), still = 0;
   clock = () => {
-    // Nếu trình duyệt chặn âm thanh thì clip vẫn chạy, chỉ là không có nhạc
-    if (!useWall && song() < .05 - lead && wall() > 1.2 && !document.hidden) useWall = true;
-    return useWall ? wall() - lead : song();
+    const n = performance.now(), dt = Math.min((n - last) / 1000, .25); last = n; // ẩn tab thì clip đứng lại, không trôi
+    const s = useWall ? null : song();
+    if (s !== null && s > pos) { pos = s; still = 0; }
+    // Âm thanh bị chặn hoặc bị ngắt giữa chừng (có cuộc gọi) thì clip vẫn chạy tiếp, chỉ là không có nhạc
+    else if (!useWall && (still += dt) > 1.2) useWall = true;
+    if (useWall) pos += dt;
+    return pos;
   };
 }
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function loop() {
   const t = frozen !== null ? +frozen : clock ? clock() : null;
   draw(t); caption(t ?? -9);
   if (clock && !ended && t >= M.end) finish();
-  requestAnimationFrame(loop);
+  // Máy đặt giảm chuyển động: đọc thư thì nền đứng yên
+  if (ended && calm.matches) setTimeout(loop, 1000); else requestAnimationFrame(loop);
 }
 document.addEventListener('visibilitychange', () => Music.sleep(document.hidden));
 const HINT = ['Nhấn vào gói quà đi', 'Ủa, có gì nhúc nhích?', 'Nhấn nữa coi…', 'Nó sắp bung rồi!', 'Một cái nữa thôi!'];
@@ -577,6 +583,7 @@ $('gift').onclick = () => {
   $('hint').textContent = HINT[taps];
 };
 $('again').onclick = () => play();
+$('skip').onclick = () => { if (clock && !ended) { Music.stop(); clock = () => M.end; } };
 let muted = false;
 $('mute').onclick = () => { muted = !muted; Music.mute(muted); $('mute').textContent = muted ? 'Bật tiếng' : 'Tắt tiếng'; $('mute').setAttribute('aria-pressed', muted); };
 
@@ -586,12 +593,21 @@ $('no').onclick = () => {
   $('no').style.transform = `translate(${(noes % 2 ? 1 : -1) * 14}px,${noes % 2 ? 10 : -10}px) scale(${Math.max(.7, 1 - noes * .08)}) rotate(${noes % 2 ? 5 : -5}deg)`;
   $('yes').style.scale = Math.min(1.3, 1 + noes * .08);
 };
+function resetLetter() {
+  noes = 0; $('choices').hidden = false; $('done').hidden = true;
+  $('no').textContent = NO[0]; $('no').style.transform = ''; $('yes').style.scale = '';
+}
 $('yes').onclick = () => { $('choices').hidden = true; $('done').hidden = false; };
 
 // ---------- lời nhắn + ảnh đôi ----------
 fetch('config.json', { cache: 'no-store' }).then(r => r.json()).then(g => {
-  document.querySelector('#cover .ten').textContent = g.tenEm;
-  $('lTitle').textContent = g.tieuDeThu; $('lSign').textContent = g.kyTen;
+  if (g.tenEm) {
+    document.querySelector('#cover .ten').textContent = g.tenEm;
+    document.title = `Có một món quà gửi đến ${g.tenEm}`;
+    CAP.at(-1)[2] = `Kèm thiệp với bánh người tuyết cho ${g.tenEm} nè!`;
+  }
+  if (g.tieuDeThu) $('lTitle').textContent = g.tieuDeThu;
+  $('lSign').textContent = g.kyTen || '';
   // bánh người tuyết: mỗi bé một câu. img/beN.webp là từng bé cắt từ img/banh.webp (đã xoá miệng)
   const seen = new Set(); let typing = 0;
   const say = (text, x) => { // khung thoại trên đầu bé bánh, chữ chạy ra như đang nói
@@ -618,7 +634,7 @@ fetch('config.json', { cache: 'no-store' }).then(r => r.json()).then(g => {
     };
     document.querySelector('#cakes .box').append(b); $('cakes').hidden = false;
   });
-  $('lBody').replaceChildren(...g.loiNhan.map(s => Object.assign(document.createElement('p'), { textContent: s })));
+  $('lBody').replaceChildren(...(g.loiNhan || []).map(s => Object.assign(document.createElement('p'), { textContent: s })));
 }).catch(e => console.error('Không đọc được config.json', e));
 $('photoImg').onload = () => { $('photo').hidden = false; };
 $('photoImg').src = 'photos/doi.jpg';

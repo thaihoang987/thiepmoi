@@ -49,7 +49,7 @@ const Music = (() => {
   function start(marks, lead = 0) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
-    if (ac) ac.close();
+    if (ac && ac.state !== 'closed') ac.close();
     ac = new AC(); ac.resume();
     master = ac.createGain(); master.gain.value = muted ? 0 : 0.8; master.connect(ac.destination);
     tune = ac.createGain(); tune.connect(master);
@@ -105,6 +105,7 @@ const Music = (() => {
     start, tap,
     get state() { return ac ? ac.state : 'none'; },
     mute(m) { muted = m; if (master) master.gain.value = m ? 0 : 0.8; },
+    stop() { if (ac && ac.state !== 'closed') ac.close(); },
     sleep(s) { if (ac && ac.state !== 'closed') s ? ac.suspend() : ac.resume(); }
   };
 })();

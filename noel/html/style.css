@@ -15,8 +15,9 @@ button:focus-visible{outline:3px solid #ffd98a;outline-offset:3px}
   opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
 #caption.on{opacity:1;transform:translate(-50%,0)}
 
-#mute{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;min-height:44px;padding:.3rem .9rem;
+#mute,#skip{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;min-height:44px;padding:.3rem .9rem;
   background:rgba(13,27,62,.7);color:#fff;font-size:.9rem}
+#skip{right:auto;left:12px}
 
 #cover{position:fixed;inset:0;text-align:center;transition:opacity .4s}
 #cover.off{opacity:0;pointer-events:none}
