@@ -6,7 +6,7 @@ const TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
 
 // Mốc thời gian
 const M = { cut1: 7, wiggle: 9, pop: 10.8, bump: 13.2, fall: 13.5, cut2: 15.6, chute: 19.6, cut3: 23,
-  snap: 25, land: 25.7, door: 26.4, up: 29.4, cut4: 31.4, love: 35, end: 39.5 };
+  snap: 25, land: 25.7, door: 26.4, up: 29.4, cut4: 31.4, love: 35, give: 37.6, end: 44 };
 
 let W = 500, K = 1;
 const now = () => performance.now() / 1000;
@@ -171,7 +171,7 @@ const VEC = {
 };
 // ---------- hình trong thư mục img (nếu có thì thay cho nét vẽ) ----------
 const IMG = {};
-for (const n of ['anh_ta', 'anh_vay', 'anh_ngai', 'em_wow', 'em_vui', 'em_cuoi', 'em_mo', 'noel', 'noel_so', 'tuanloc', 'qua', 'caythong', 'nha']) {
+for (const n of ['anh_ta', 'anh_vay', 'anh_ngai', 'em_wow', 'em_vui', 'em_cuoi', 'em_mo', 'noel', 'noel_so', 'tuanloc', 'qua', 'caythong', 'nha', 'thiep', 'banh']) {
   IMG[n] = new Image();
 }
 // img/list.json: danh sách tên hình đang có, ví dụ ["anh_ta", "qua"]
@@ -462,6 +462,16 @@ function s5(t) { // hai đứa
     c.fillText('HÀNG', 0, -69); c.fillText('DỄ VỠ', 0, -48);
   });
   confetti(u * .8, 0, 470, 60);
+  if (t > M.give) { // thiệp và bánh: hiện to giữa trời, rồi bay vào tay em
+    const a = ease(seg(t, M.give, M.give + .9)), b = ease(seg(t, M.give + 3.4, M.give + 4.4)), bob = sin(t * 3) * 5 * (1 - b);
+    const fly = (n, from, show, hold, r) => {
+      const p = [0, 1, 2].map(i => lerp(lerp(from[i], show[i], a), hold[i], b));
+      if (IMG[n].naturalWidth) sp(n, p[0], p[1] + bob, p[2], { r: r * (1 - b * .5) + (1 - a) * .6 });
+    };
+    fly('thiep', [-104, 700, 20], [0, 325, 270], [186, 688, 118], .05);
+    fly('banh', [-104, 720, 12], [0, 472, 142], [100, 748, 76], -.04);
+    confetti(t - M.give - 4.4, 106, 640, 40);
+  }
   snow(t, 90);
 }
 // Gói quà mở đầu: mỗi lần nhấn lắc mạnh hơn, nắp hé dần, lần cuối bung ra
@@ -518,7 +528,8 @@ const CAP = [
   [23.5, 25.5, 'Ủa, nhà ai quen quen…'],
   [26, 28.4, 'Giao hàng hơi mạnh tay xíu.'],
   [31.9, 34.7, 'Năm nay ông già Noel hết quà xịn rồi…'],
-  [35.1, 39.2, 'Nên em nhận đỡ anh nha!']
+  [35.1, 37.4, 'Nên em nhận đỡ anh nha!'],
+  [38, 43.7, 'Kèm thiệp với bánh người tuyết cho Thy Thy nè!']
 ];
 let capNow = null;
 function caption(t) {

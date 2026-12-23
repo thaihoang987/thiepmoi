@@ -75,6 +75,7 @@ const Music = (() => {
         for (let q = 0; q < 4; q++) noise(b + q * beat, 0.07, 0.05, 'highpass', 7000, tune);
       });
     }
+    song(JA.split(' E4 4')[0] + ' E4 4', t0 + 128 * beat, beat, 0.2); // nối thêm đoạn trao quà cuối clip
     // Nhỏ nhạc lại lúc rơi
     tune.gain.setValueAtTime(1, t0 + marks.fall);
     tune.gain.linearRampToValueAtTime(0.3, t0 + marks.fall + 0.3);

@@ -1,6 +1,6 @@
 # Thiệp Noel
 
-Clip hoạt hình khoảng 40 giây, vẽ bằng canvas, nhạc tự tổng hợp. Chạy bằng nginx: `docker compose up -d` (cổng 8012).
+Clip hoạt hình khoảng 45 giây, vẽ bằng canvas, nhạc tự tổng hợp. Chạy bằng nginx: `docker compose up -d` (cổng 8012).
 
 ## Kịch bản
 Nhấn gói quà 5 lần thì bung, ông già Noel chở gói quà to, gói quà hắt xì rồi rớt khỏi xe, bung dù, đáp trước nhà, mở ra là "anh". Cuối clip là Phiếu giao quà.
@@ -14,9 +14,9 @@ Nhấn gói quà 5 lần thì bung, ông già Noel chở gói quà to, gói quà
 
 ## Thay nhân vật bằng hình
 Bỏ `html/img/<tên>.webp` (nền trong suốt) rồi ghi tên vào `html/img/list.json`. Tên nào không có thì clip dùng nét vẽ sẵn.
-Tên: anh_ta, anh_vay, anh_ngai, em_wow, em_mo, em_vui, em_cuoi, noel, noel_so, tuanloc, qua, caythong, nha
+Tên: anh_ta, anh_vay, anh_ngai, em_wow, em_mo, em_vui, em_cuoi, noel, noel_so, tuanloc, qua, caythong, nha, thiep, banh
 
 ## Tình trạng (23/12/2026)
 - Bản mới đã đưa lên server (card.pntahd.io.vn).
-- Có 13 hình do Gemini vẽ (qua AI Hub), thêm cây thông, nhà bảng DLUSSO, nhiều thùng quà trên xe (chỉ rớt thùng to). Đã xem từng khung hình cỡ điện thoại. Chưa thử điện thoại thật.
+- Cuối clip anh trao thiệp và hộp bánh người tuyết (`thiep`, `banh`). Có 15 hình do Gemini vẽ (qua AI Hub), thêm cây thông, nhà bảng DLUSSO, nhiều thùng quà trên xe (chỉ rớt thùng to). Đã xem từng khung hình cỡ điện thoại. Chưa thử điện thoại thật.
 - Chữ DLUSSO do `html/clip.js` viết đè lên bảng trống của hình nhà.
