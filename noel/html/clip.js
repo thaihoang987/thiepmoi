@@ -501,7 +501,6 @@ function giftBox(t, sinceTap, b) {
 }
 function cover(t, b = -1) {
   grad('#0b1740', '#5a5f9e', '#25357a'); stars(t); moon(0, 330, 80);
-  sleigh(-45, 335 + sin(t * 1.8) * 10, .4, -.08, t);
   hills(720, 24, '#4a5a9c', .008, 100); pine(-W / 2 + 50, 780, 1, t); pine(W / 2 - 50, 780, 1, t);
   hills(765, 14, '#c3d0f2', .01, 0);
   giftBox(t, t - tapAt, b);
@@ -591,6 +590,19 @@ $('yes').onclick = () => { $('choices').hidden = true; $('done').hidden = false;
 fetch('config.json', { cache: 'no-store' }).then(r => r.json()).then(g => {
   document.querySelector('#cover .ten').textContent = g.tenEm;
   $('lTitle').textContent = g.tieuDeThu; $('lSign').textContent = g.kyTen;
+  // bánh người tuyết: mỗi bé một câu (vị trí tính theo % bề ngang hình img/banh.webp)
+  const seen = new Set();
+  [11.7, 27.2, 42.3, 57.6, 73, 87.9].slice(0, (g.banh || []).length).forEach((x, i) => {
+    const b = Object.assign(document.createElement('button'), { type: 'button' });
+    b.setAttribute('aria-label', `Bánh số ${i + 1}`); b.style.left = `${x - 7.65}%`;
+    b.onclick = () => {
+      document.querySelectorAll('#cakes button').forEach(e => e.classList.remove('on'));
+      void b.offsetWidth; b.classList.add('on'); seen.add(i);
+      $('cakeMsg').textContent = g.banh[i];
+      if (seen.size === g.banh.length) document.querySelector('#cakes .tip').textContent = 'Nghe đủ sáu bé rồi đó!';
+    };
+    document.querySelector('#cakes .box').append(b); $('cakes').hidden = false;
+  });
   $('lBody').replaceChildren(...g.loiNhan.map(s => Object.assign(document.createElement('p'), { textContent: s })));
 }).catch(e => console.error('Không đọc được config.json', e));
 $('photoImg').onload = () => { $('photo').hidden = false; };

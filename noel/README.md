@@ -7,7 +7,7 @@ Nhấn gói quà 5 lần thì bung, ông già Noel chở gói quà to, gói quà
 Ý chính khi sửa: hài, không sến, nhân vật chibi.
 
 ## Sửa nội dung
-- Tên và lời nhắn: `html/config.json`
+- Tên, lời nhắn và 6 câu của bánh người tuyết (`banh`): `html/config.json`
 - Ảnh đôi ở cuối thư (không bắt buộc, có là tự hiện): `html/photos/doi.jpg`. Repo công khai nên không đưa ảnh lên đây, chỉ chép thẳng lên server.
 - Mốc thời gian: hằng `M` trong `html/clip.js`. Câu thoại: `CAP`.
 - Xem đúng một khung hình: thêm `?t=12` vào địa chỉ.

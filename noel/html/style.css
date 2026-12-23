@@ -33,7 +33,15 @@ button:focus-visible{outline:3px solid #ffd98a;outline-offset:3px}
 #lBody p{white-space:pre-line;line-height:1.6;margin-bottom:.7rem;text-wrap:pretty}
 #lSign{font:400 1.35rem/1.4 'Lobster','Segoe Script',cursive;color:#1f6b45;margin:.4rem 0 1rem}
 #photo{width:min(72%,250px);margin:-.3rem auto 1.1rem;padding:9px 9px 30px;background:#fff;transform:rotate(-3deg);box-shadow:0 6px 18px rgba(59,29,26,.3)}
-#photoImg{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+#photoImg{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+#cakes{margin:0 -.6rem 1rem}
+#cakes .tip{font-size:.95rem;color:#7a4a3f}
+#cakes .box{position:relative;margin-top:.3rem}
+#cakes img{display:block;width:100%;height:auto}
+#cakes button{position:absolute;top:36%;height:52%;width:15.3%;min-height:0;padding:0;background:none;border-radius:50%;touch-action:manipulation}
+#cakes button.on{box-shadow:0 0 0 3px #ffc93c,0 0 14px 4px rgba(255,201,60,.7);animation:hop .45s}
+#cakeMsg{min-height:3.2em;margin-top:.4rem;line-height:1.55;font-weight:700;color:#b01828;text-wrap:balance}
+@keyframes hop{40%{transform:translateY(-10px) scale(1.12)}}
 #choices{display:flex;gap:.9rem;justify-content:center;align-items:center;min-height:60px}
 #choices button{white-space:nowrap}
 #no{padding:.6rem .9rem;background:#eadfca;color:#3b1d1a;transition:transform .25s}
@@ -41,4 +49,4 @@ button:focus-visible{outline:3px solid #ffd98a;outline-offset:3px}
 #again{background:none;color:#7a4a3f;text-decoration:underline;font-weight:500;margin-top:.4rem}
 @keyframes fade{from{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(60px)}}
-@media (prefers-reduced-motion:reduce){#letter,.paper{animation:none}}
+@media (prefers-reduced-motion:reduce){#letter,.paper,#cakes button.on{animation:none}}
