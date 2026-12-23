@@ -1,0 +1,44 @@
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#0d1b3e;color:#fff;
+  font-family:'Mali','Segoe UI',system-ui,sans-serif;font-weight:500;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:.6rem 1.4rem}
+button:focus-visible{outline:3px solid #ffd98a;outline-offset:3px}
+.main{background:#c8202f;color:#fff;box-shadow:0 5px 0 #86121d;font-size:1.15rem}
+.main:active{transform:translateY(4px);box-shadow:0 1px 0 #86121d}
+
+#caption{position:fixed;left:50%;bottom:calc(5vh + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+  width:min(92vw,560px);padding:.8rem 1.1rem;border-radius:16px;background:#fff8ea;color:#3b1d1a;border:3px solid #c8202f;
+  font-size:clamp(1.05rem,4.4vw,1.35rem);font-weight:700;line-height:1.4;text-align:center;text-wrap:balance;
+  opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+#caption.on{opacity:1;transform:translate(-50%,0)}
+
+#mute{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;min-height:44px;padding:.3rem .9rem;
+  background:rgba(13,27,62,.7);color:#fff;font-size:.9rem}
+
+#cover{position:fixed;inset:0;text-align:center;transition:opacity .4s}
+#cover.off{opacity:0;pointer-events:none}
+#cover h1{position:absolute;top:8vh;left:0;right:0;font:400 clamp(2.6rem,min(13vw,11vh),4.6rem)/1.15 'Lobster','Segoe Script',cursive;color:#ffe9bd}
+#cover p{position:absolute;bottom:calc(4vh + env(safe-area-inset-bottom));left:0;right:0;line-height:1.5;color:#26356f;pointer-events:none}
+#hint{font-size:clamp(1.2rem,min(6vw,6vh),1.6rem);color:#a3162a}
+#gift{position:absolute;inset:0;width:100%;height:100%;background:none;border-radius:0;touch-action:manipulation}
+#gift:focus-visible{outline-offset:-6px}
+
+#letter{position:fixed;inset:0;overflow-y:auto;display:flex;padding:1.2rem;background:rgba(9,16,42,.45);animation:fade .6s}
+.paper{margin:auto;width:min(100%,440px);background:#fff8ea;color:#3b1d1a;border-radius:18px;padding:1.6rem 1.4rem 1rem;
+  text-align:center;border:6px solid #c8202f;outline:2px dashed #fff8ea;outline-offset:-5px;animation:rise .8s cubic-bezier(.2,1.2,.4,1)}
+.paper h2{font:400 clamp(1.7rem,7.5vw,2.2rem)/1.25 'Lobster','Segoe Script',cursive;color:#b01828;margin-bottom:.8rem;text-wrap:balance}
+#lBody p{white-space:pre-line;line-height:1.6;margin-bottom:.7rem;text-wrap:pretty}
+#lSign{font:400 1.35rem/1.4 'Lobster','Segoe Script',cursive;color:#1f6b45;margin:.4rem 0 1rem}
+#photo{width:min(72%,250px);margin:-.3rem auto 1.1rem;padding:9px 9px 30px;background:#fff;transform:rotate(-3deg);box-shadow:0 6px 18px rgba(59,29,26,.3)}
+#photoImg{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+#choices{display:flex;gap:.9rem;justify-content:center;align-items:center;min-height:60px}
+#choices button{white-space:nowrap}
+#no{padding:.6rem .9rem;background:#eadfca;color:#3b1d1a;transition:transform .25s}
+#done{font-weight:700;color:#1f6b45;line-height:1.5}
+#again{background:none;color:#7a4a3f;text-decoration:underline;font-weight:500;margin-top:.4rem}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+@media (prefers-reduced-motion:reduce){#letter,.paper{animation:none}}

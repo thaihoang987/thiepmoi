@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d1b3e">
+<title>Có một món quà gửi em</title>
+<meta property="og:title" content="Có một món quà gửi em">
+<meta property="og:description" content="Ông già Noel vừa làm rớt cái gì đó...">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='12' width='24' height='17' rx='2' fill='%23c8202f'/><rect x='14' y='12' width='4' height='17' fill='%23ffd98a'/><path d='M16 12C8 2 4 10 16 12C28 10 24 2 16 12' fill='%23ffd98a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Clip hoạt hình Giáng sinh"></canvas>
+
+<p id="caption" aria-live="polite"></p>
+
+<button id="mute" type="button" aria-pressed="false" hidden>Tắt tiếng</button>
+
+<section id="cover">
+  <h1>Gửi <span class="ten">em</span></h1>
+  <button id="gift" type="button" aria-label="Nhấn để mở gói quà"></button>
+  <p><b id="hint" aria-live="polite">Nhấn vào gói quà đi</b><br>Nhớ bật tiếng nha</p>
+</section>
+
+<section id="letter" hidden>
+  <div class="paper">
+    <figure id="photo" hidden><img id="photoImg" alt="Ảnh hai đứa mình"></figure>
+    <h2 id="lTitle"></h2>
+    <div id="lBody"></div>
+    <p id="lSign"></p>
+    <div id="choices">
+      <button id="yes" class="main" type="button">Nhận quà</button>
+      <button id="no" type="button">Trả hàng</button>
+    </div>
+    <p id="done" hidden>Đã ký nhận! Shop miễn đổi trả nha.</p>
+    <button id="again" type="button">Xem lại clip</button>
+  </div>
+</section>
+
+<script src="music.js"></script>
+<script src="clip.js"></script>
+</body>
+</html>
