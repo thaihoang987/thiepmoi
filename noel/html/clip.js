@@ -335,10 +335,11 @@ function s1(t) { // xe bay ngang mặt trăng
   for (let i = 0; i < 26; i++) { const x = (i - 13) * 84 + rnd(i) * 30; pine(x, 850 + rnd(i + 3) * 26, .45 + rnd(i + 8) * .25, t); }
   hills(878, 16, '#e6eeff', .009, 0);
   if (IMG.so2026.naturalWidth) { // số 2026 lún 1/3 trong đống tuyết
+    c.save(); c.translate(0, Math.min(0, 100 - 85000 / innerHeight)); // màn thấp thì nâng lên khỏi phụ đề
     sp('so2026', 0, 850, 136, { r: -.035 });
-    shape('M-270 900C-220 840 -185 818 -135 812C-100 788 -55 815 -20 808C20 790 60 818 100 804C140 796 165 815 190 818C225 825 245 860 280 900Z', '#e6eeff');
+    shape('M-270 900C-220 840 -185 818 -135 812C-100 788 -55 815 -20 808C20 790 60 818 100 804C140 796 165 815 190 818C225 825 245 860 280 900L280 990L-270 990Z', '#e6eeff');
     for (let i = 0; i < 7; i++) { c.globalAlpha = Math.max(0, sin(t * 3 + i * 1.9)); oval((i - 3) * 55 + rnd(i) * 20, 712 + rnd(i + 4) * 60, 4, 4, '#fff6c9'); }
-    c.globalAlpha = 1;
+    c.globalAlpha = 1; c.restore();
   }
   const k = seg(t, .3, 6.9), x = lerp(-W / 2 - 230, W / 2 + 130, k), y = 470 - sin(k * Math.PI) * 180 + sin(t * 3) * 6;
   for (let i = 0; i < 26; i++) {
@@ -356,11 +357,12 @@ function s2(t) { // cận cảnh: gói quà động đậy
   const jolt = t > M.bump ? sin((t - M.bump) * 22) * Math.exp(-(t - M.bump) * 3.2) : 0;
   const y = 530 + sin(t * 2.6) * 10 - jolt * 60, r = -.04 - jolt * .16, on = t < M.fall;
   const wig = t > M.wiggle && t < M.pop ? 1 : 0, sneeze = t > M.pop ? Math.exp(-(t - M.pop) * 5) : 0;
-  sleigh(-20, y, 1.15, r, t, { gift: on, wig: wig + sneeze, lift: sneeze * 30, face: t < M.wiggle ? null : t < M.pop ? 'cute' : t < M.pop + .3 ? 'nham' : 'wow', shock: t > M.fall + .35 });
-  if (wig) for (let i = 0; i < 3; i++) { const a = -2.3 + i * .5; line([[-105 + cos(a) * 125, y - 160 + sin(a) * 125], [-105 + cos(a) * 150, y - 160 + sin(a) * 150]], 6, '#ffe59a'); }
+  const s = Math.min(1.15, (W - 8) / 585), x0 = -108 * s;
+  sleigh(x0, y, s, r, t, { gift: on, wig: wig + sneeze, lift: sneeze * 30, face: t < M.wiggle ? null : t < M.pop ? 'cute' : t < M.pop + .3 ? 'nham' : 'wow', shock: t > M.fall + .35 });
+  if (wig) for (let i = 0; i < 3; i++) { const a = -2.3 + i * .5; const gx = x0 - 78 * s, gy = y - 175 * s; line([[gx + cos(a) * 125 * s, gy + sin(a) * 125 * s], [gx + cos(a) * 150 * s, gy + sin(a) * 150 * s]], 6, '#ffe59a'); }
   bubble(-80, y - 350, 'Hắt xì!', seg(t, M.pop, M.pop + .2) * (t < M.bump - .2 ? 1 : 0), 1);
   if (t > M.bump) cloud(60, y + 75 + (t - M.bump) * 300, 1.3, .9);
-  if (!on) { const q = t - M.fall; gift(-110 - q * 40, y - 90 - q * 470 + q * q * 620, 172 + q * 40, { r: -q * 5, mid: true, face: 'so' }); }
+  if (!on) { const q = t - M.fall; gift(x0 - 78 * s - q * 40, y - 153 * s - q * 470 + q * q * 620, 150 * s + q * 62, { r: -q * 5, mid: true, face: 'so' }); }
   bubble(110, y - 290, 'Hở?!', seg(t, M.fall + .6, M.fall + .9), 1);
   snow(t, 110);
 }
@@ -590,7 +592,7 @@ $('yes').onclick = () => { $('choices').hidden = true; $('done').hidden = false;
 fetch('config.json', { cache: 'no-store' }).then(r => r.json()).then(g => {
   document.querySelector('#cover .ten').textContent = g.tenEm;
   $('lTitle').textContent = g.tieuDeThu; $('lSign').textContent = g.kyTen;
-  // bánh người tuyết: mỗi bé một câu (vị trí tính theo % bề ngang hình img/banh.webp)
+  // bánh người tuyết: mỗi bé một câu. img/beN.webp là từng bé cắt từ img/banh.webp (đã xoá miệng)
   const seen = new Set(); let typing = 0;
   const say = (text, x) => { // khung thoại trên đầu bé bánh, chữ chạy ra như đang nói
     const m = $('cakeMsg'), left = clamp(x - 33, 0, 34), letters = Array.from(text);
@@ -602,9 +604,12 @@ fetch('config.json', { cache: 'no-store' }).then(r => r.json()).then(g => {
     const step = () => { shown.textContent = letters.slice(0, ++n).join(''); rest.textContent = letters.slice(n).join(''); if (n >= letters.length) clearInterval(typing); };
     step(); typing = setInterval(step, 35);
   };
-  [11.7, 27.2, 42.3, 57.6, 73, 87.9].slice(0, (g.banh || []).length).forEach((x, i) => {
+  // [mép trái, tâm, miệng ngang, miệng dọc] tính theo %
+  [[4.21, 12, 50.2, 48.6], [19.43, 27.3, 52.8, 48], [34.59, 42.4, 49.1, 47.3], [49.82, 57.7, 49.5, 48.6], [65.05, 72.9, 52.8, 48], [80.2, 88, 49.8, 48.6]].slice(0, (g.banh || []).length).forEach(([left, x, mx, my], i) => {
     const b = Object.assign(document.createElement('button'), { type: 'button' });
-    b.setAttribute('aria-label', `Bánh số ${i + 1}`); b.style.left = `${x - 7.65}%`;
+    b.setAttribute('aria-label', `Bánh số ${i + 1}`); b.style.left = `${left}%`;
+    const mouth = document.createElement('i'); mouth.style.left = `${mx}%`; mouth.style.top = `${my}%`;
+    b.append(Object.assign(document.createElement('img'), { src: `img/be${i + 1}.webp`, alt: '' }), mouth);
     b.onclick = () => {
       document.querySelectorAll('#cakes button').forEach(e => e.classList.remove('on'));
       void b.offsetWidth; b.classList.add('on'); seen.add(i);

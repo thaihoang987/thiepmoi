@@ -36,17 +36,23 @@ button:focus-visible{outline:3px solid #ffd98a;outline-offset:3px}
 #photoImg{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 #cakes{margin:0 -.6rem 1rem}
 #cakes .tip{font-size:.95rem;color:#7a4a3f}
-#cakes .box{position:relative;margin-top:2.6rem}
-#cakes img{display:block;width:100%;height:auto}
-#cakes button{position:absolute;top:36%;height:52%;width:15.3%;min-height:0;padding:0;background:none;border-radius:50%;touch-action:manipulation}
-#cakes button.on{box-shadow:0 0 0 3px #ffc93c,0 0 14px 4px rgba(255,201,60,.7);animation:hop .45s}
-#cakeMsg{position:absolute;bottom:64%;left:var(--left);width:66%;padding:.5rem .7rem;border:2.5px solid #c8202f;border-radius:16px;
+#cakes .box{position:relative;margin-top:3.8rem}
+#cakes .box>img{display:block;width:100%;height:auto}
+#cakes button{position:absolute;top:44.67%;height:37%;width:15.66%;min-height:0;padding:0;background:none;border-radius:40%;touch-action:manipulation;
+  transform-origin:50% 90%;transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+#cakes button img,#cakes button i{opacity:0;pointer-events:none}
+#cakes button img{display:block;width:100%;height:100%}
+#cakes button.on{z-index:1;transform:translateY(-5%) scale(1.55)}
+#cakes button.on img{opacity:1;filter:drop-shadow(0 3px 4px rgba(59,29,26,.4))}
+#cakes button i{position:absolute;width:15%;height:10%;background:#7d2a2a;border:1px solid #3b1d1a;border-radius:25% 25% 50% 50%/20% 20% 80% 80%;transform:translate(-50%,-30%)}
+#cakes button.on i{opacity:1;animation:talk .34s ease-in-out .15s 6}
+#cakeMsg{position:absolute;bottom:78%;z-index:2;left:var(--left);width:66%;padding:.5rem .7rem;border:2.5px solid #c8202f;border-radius:16px;
   background:#fff;line-height:1.4;font-size:.95rem;font-weight:700;color:#3b1d1a;text-wrap:balance;pointer-events:none;animation:pop .3s cubic-bezier(.2,1.6,.4,1)}
 #cakeMsg::after{content:'';position:absolute;top:100%;left:var(--tail);width:12px;height:12px;background:#fff;
   border:solid #c8202f;border-width:0 2.5px 2.5px 0;transform:translate(-50%,-55%) rotate(45deg)}
 #year{position:absolute;right:14px;bottom:10px;font:400 1.05rem/1 'Lobster','Segoe Script',cursive;color:#b01828;opacity:.8}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.7)}}
-@keyframes hop{40%{transform:translateY(-10px) scale(1.12)}}
+@keyframes talk{50%{transform:translate(-50%,-30%) scaleY(.2)}}
 #choices{display:flex;gap:.9rem;justify-content:center;align-items:center;min-height:60px}
 #choices button{white-space:nowrap}
 #no{padding:.6rem .9rem;background:#eadfca;color:#3b1d1a;transition:transform .25s}
@@ -54,4 +60,4 @@ button:focus-visible{outline:3px solid #ffd98a;outline-offset:3px}
 #again{background:none;color:#7a4a3f;text-decoration:underline;font-weight:500;margin-top:.4rem}
 @keyframes fade{from{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(60px)}}
-@media (prefers-reduced-motion:reduce){#letter,.paper,#cakes button.on,#cakeMsg{animation:none}}
+@media (prefers-reduced-motion:reduce){#letter,.paper,#cakes button.on i,#cakeMsg{animation:none}#cakes button{transition:none}}
