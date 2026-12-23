@@ -591,14 +591,24 @@ fetch('config.json', { cache: 'no-store' }).then(r => r.json()).then(g => {
   document.querySelector('#cover .ten').textContent = g.tenEm;
   $('lTitle').textContent = g.tieuDeThu; $('lSign').textContent = g.kyTen;
   // bánh người tuyết: mỗi bé một câu (vị trí tính theo % bề ngang hình img/banh.webp)
-  const seen = new Set();
+  const seen = new Set(); let typing = 0;
+  const say = (text, x) => { // khung thoại trên đầu bé bánh, chữ chạy ra như đang nói
+    const m = $('cakeMsg'), left = clamp(x - 33, 0, 34), letters = Array.from(text);
+    m.style.setProperty('--left', `${left}%`); m.style.setProperty('--tail', `${(x - left) / .66}%`);
+    const shown = document.createElement('span'), rest = document.createElement('span'); rest.style.visibility = 'hidden';
+    m.replaceChildren(shown, rest); // chữ chưa nói vẫn giữ chỗ để khung không nhảy
+    m.hidden = true; void m.offsetWidth; m.hidden = false;
+    let n = 0; clearInterval(typing);
+    const step = () => { shown.textContent = letters.slice(0, ++n).join(''); rest.textContent = letters.slice(n).join(''); if (n >= letters.length) clearInterval(typing); };
+    step(); typing = setInterval(step, 35);
+  };
   [11.7, 27.2, 42.3, 57.6, 73, 87.9].slice(0, (g.banh || []).length).forEach((x, i) => {
     const b = Object.assign(document.createElement('button'), { type: 'button' });
     b.setAttribute('aria-label', `Bánh số ${i + 1}`); b.style.left = `${x - 7.65}%`;
     b.onclick = () => {
       document.querySelectorAll('#cakes button').forEach(e => e.classList.remove('on'));
       void b.offsetWidth; b.classList.add('on'); seen.add(i);
-      $('cakeMsg').textContent = g.banh[i];
+      say(g.banh[i], x);
       if (seen.size === g.banh.length) document.querySelector('#cakes .tip').textContent = 'Nghe đủ sáu bé rồi đó!';
     };
     document.querySelector('#cakes .box').append(b); $('cakes').hidden = false;
