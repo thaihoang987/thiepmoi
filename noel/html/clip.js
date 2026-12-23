@@ -171,7 +171,7 @@ const VEC = {
 };
 // ---------- hình trong thư mục img (nếu có thì thay cho nét vẽ) ----------
 const IMG = {};
-for (const n of ['anh_ta', 'anh_vay', 'anh_ngai', 'em_wow', 'em_vui', 'em_cuoi', 'em_mo', 'noel', 'noel_so', 'tuanloc', 'qua']) {
+for (const n of ['anh_ta', 'anh_vay', 'anh_ngai', 'em_wow', 'em_vui', 'em_cuoi', 'em_mo', 'noel', 'noel_so', 'tuanloc', 'qua', 'caythong', 'nha']) {
   IMG[n] = new Image();
 }
 // img/list.json: danh sách tên hình đang có, ví dụ ["anh_ta", "qua"]
@@ -186,7 +186,7 @@ function sp(n, x, y, h, o = {}) {
   });
 }
 // Gói quà: tách nắp và thân từ cùng một hình để mở được. o.face: 'cute' | 'wow' | 'so' | 'nham'
-const LID = .46;
+const LID = .49;
 function gift(x, y, h, o = {}) {
   const im = IMG.qua, pic = im.naturalWidth > 0;
   const iw = im.naturalWidth, ih = im.naturalHeight, w = pic ? h * iw / ih : h * .97, k = h / 300, q = o.sq || 0, cut = h * LID;
@@ -213,6 +213,13 @@ function gift(x, y, h, o = {}) {
     });
   });
 }
+// Mấy thùng quà khác chất trên xe, không rớt. (x, y): đáy thùng
+function parcel(x, y, w, h, col, rib, r) {
+  at(x, y, 1, r, () => {
+    box(-w / 2 - 4, -h - 4, w + 8, h + 8, 9, '#3b1d1a'); box(-w / 2, -h, w, h, 6, col);
+    box(-7, -h, 14, h, 0, rib); box(-w / 2, -h * .66, w, 9, 0, rib); bow(0, -h - 7, w / 110);
+  });
+}
 // Xe trượt: quà to ngồi phía sau (o.gift = false khi đã rớt)
 function sleigh(x, y, s, r, t, o = {}) {
   at(x, y, s, r, () => {
@@ -220,6 +227,10 @@ function sleigh(x, y, s, r, t, o = {}) {
     line([[90, -40], [185, -45 + b1], [330, -50 + b2]], 3, '#ffd36b');
     sp('tuanloc', 330, 30 + b2, 150, { r: sin(t * 8 + 2) * .07 });
     sp('tuanloc', 195, 30 + b1, 150, { r: sin(t * 8) * .07 });
+    parcel(-152, -58, 62, 74, '#1f8a55', '#ffd36b', -.2);
+    parcel(-112, -64, 58, 132, '#3f6fd1', '#fff3df', -.09);
+    parcel(-8, -62, 68, 116, '#8d4fc4', '#ffd36b', .08);
+    parcel(34, -54, 52, 66, '#f08a2c', '#fff3df', .2);
     if (o.gift !== false) gift(-78, -78, 150, { r: -.08 + (o.wig || 0) * sin(t * 26) * .09, sq: (o.wig || 0) * sin(t * 19) * .05, face: o.face, lift: o.lift || 0 });
     sp(o.shock ? 'noel_so' : 'noel', 0, 45, 245);
   });
@@ -251,6 +262,12 @@ function hills(y, amp, col, k, sh = 0) {
 }
 function pine(x, y, s, t, lights) {
   at(x, y, s, 0, () => {
+    const im = IMG.caythong;
+    if (lights && im.naturalWidth) { // hình cây thông, thêm vài đốm đèn nhấp nháy
+      const h = 232, w = h * im.naturalWidth / im.naturalHeight; c.drawImage(im, -w / 2, 14 - h, w, h);
+      for (let i = 0; i < 9; i++) { c.globalAlpha = Math.max(0, sin(t * 4 + i * 2)) * .8; oval((rnd(i + 9) - .5) * w * (.2 + i * .05), 14 - h * (.74 - i * .065), 4.5, 4.5, '#fff6c9'); }
+      c.globalAlpha = 1; return;
+    }
     box(-9, -12, 18, 26, 3, '#5a3a28');
     for (let i = 0; i < 3; i++) {
       const w = 74 - i * 18, b = -8 - i * 46;
@@ -366,6 +383,17 @@ function parachute(x, y, s, k, t, face, empty) {
 }
 function house(x, y, t) {
   at(x, y, 1, 0, () => {
+    const im = IMG.nha;
+    if (im.naturalWidth) {
+      const w = 310, h = w * im.naturalHeight / im.naturalWidth, top = 10 - h;
+      c.drawImage(im, -w / 2, top, w, h);
+      // bảng tên nhà
+      c.fillStyle = '#8c1c28'; c.font = '700 25px Mali, "Segoe UI", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('DLUSSO', w * .008, top + h * .525);
+      const o = ease(seg(t, M.door, M.door + .5));
+      if (o > 0) { c.globalAlpha = o; box(-w * .075, top + h * .645, w * .15, h * .315, 4, '#ffcf70'); c.globalAlpha = 1; }
+      return;
+    }
     box(-120, -190, 240, 200, 4, '#a5523f');
     for (let r = 0; r < 6; r++) for (let q = 0; q < 5; q++) box(-114 + q * 48 + (r % 2) * 14, -180 + r * 32, 30, 10, 3, '#b8644f');
     box(62, -330, 42, 90, 3, '#8a4334'); box(56, -340, 54, 18, 8, '#fff');
@@ -385,7 +413,7 @@ function house(x, y, t) {
 function s4(t) { // gói quà rớt trước nhà em, mở ra là anh
   grad('#0f1c4d', '#6b6cae', '#2b3c82'); stars(t); moon(-150, 150, 48);
   hills(650, 24, '#7485c4', .009, 60); hills(700, 16, '#c3d0f2', .012, 10);
-  const hx = 112; pine(-W / 2 + 40, 735, .8, t); if (W > 700) { pine(-330, 740, 1.1, t); pine(400, 745, 1.2, t); pine(-520, 760, .9, t); }
+  const hx = IMG.nha.naturalWidth ? 92 : 112; pine(-W / 2 + 40, 735, .8, t); if (W > 700) { pine(-330, 740, 1.1, t); pine(400, 745, 1.2, t); pine(-520, 760, .9, t); }
   house(hx, 720, t); pine(-168, 760, 1.05, t, true);
   hills(735, 8, '#f3f7ff', .012, 0);
   const px = -92, gy = 806, G = 215;
@@ -394,7 +422,7 @@ function s4(t) { // gói quà rớt trước nhà em, mở ra là anh
   if (t > M.door + .3) {
     const st = w > 0 && w < 1 ? sin(t * 13) : 0, hop = t > M.up + .3 ? Math.abs(sin((t - M.up) * 6)) * 12 : 0;
     const n = t < M.up - 1 ? 'em_wow' : t < M.up ? 'em_mo' : t < M.up + .5 ? 'em_wow' : 'em_vui';
-    sp(n, lerp(hx - 44, 112, w), lerp(728, 800, w) - Math.abs(st) * 8 - hop, lerp(150, 205, w), { r: st * .05 });
+    sp(n, lerp(IMG.nha.naturalWidth ? hx : hx - 44, 130, w), lerp(728, 806, w) - Math.abs(st) * 8 - hop, lerp(140, 190, w), { r: st * .05 });
   }
   if (t < M.snap) { const k = seg(t, M.cut3, M.snap); parachute(px + sin(t * 2.2) * 26 * (1 - k), lerp(140, 470, k), .8, 1, t, 'cute'); }
   else if (t < M.land) {
@@ -413,7 +441,7 @@ function s4(t) { // gói quà rớt trước nhà em, mở ra là anh
     confetti(a, px, 660, 90);
   }
   puff(px, gy - 10, seg(t, M.land, M.land + .9), 18, 190);
-  bubble(92, 530, 'Quà ai đây ta?', seg(t, M.up - 2.2, M.up - 1.9) * (t < M.up - .2 ? 1 : 0), 1);
+  bubble(92, 480, 'Quà ai đây ta?', seg(t, M.up - 2.2, M.up - 1.9) * (t < M.up - .2 ? 1 : 0), 1);
   bubble(-60, 440, 'Ta-daaa!', seg(t, M.up + .5, M.up + .8), 1);
   snow(t);
 }

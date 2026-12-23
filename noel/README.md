@@ -14,8 +14,9 @@ Nhấn gói quà 5 lần thì bung, ông già Noel chở gói quà to, gói quà
 
 ## Thay nhân vật bằng hình
 Bỏ `html/img/<tên>.webp` (nền trong suốt) rồi ghi tên vào `html/img/list.json`. Tên nào không có thì clip dùng nét vẽ sẵn.
-Tên: anh_ta, anh_vay, anh_ngai, em_wow, em_mo, em_vui, em_cuoi, noel, noel_so, tuanloc, qua
+Tên: anh_ta, anh_vay, anh_ngai, em_wow, em_mo, em_vui, em_cuoi, noel, noel_so, tuanloc, qua, caythong, nha
 
 ## Tình trạng (23/12/2026)
-- Đã chạy trên server, đã thử từ đầu tới cuối bằng trình duyệt cỡ điện thoại. Chưa thử điện thoại thật.
-- Chưa xong: hình chibi do Gemini vẽ. AI Hub báo vẽ xong nhưng không trả tệp ảnh (cả Gemini lẫn Grok), chưa rõ nguyên nhân.
+- Bản mới đã đưa lên server (card.pntahd.io.vn).
+- Có 13 hình do Gemini vẽ (qua AI Hub), thêm cây thông, nhà bảng DLUSSO, nhiều thùng quà trên xe (chỉ rớt thùng to). Đã xem từng khung hình cỡ điện thoại. Chưa thử điện thoại thật.
+- Chữ DLUSSO do `html/clip.js` viết đè lên bảng trống của hình nhà.
